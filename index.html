@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Class 10 Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #fdbb2d; --crimson: #b21f1f; --dark: #0a0a0a; --card: #1a1a1a; }
+        body { background: var(--dark); color: #fff; font-family: 'Inter', sans-serif; margin: 0; padding-bottom: 40px; }
+        header { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1461891263873-d8ecf5f122a7?q=80&w=1000'); background-size: cover; padding: 60px 20px; text-align: center; border-bottom: 4px solid var(--gold); }
+        h1 { font-family: 'Orbitron', sans-serif; font-size: 2rem; color: var(--gold); margin: 0; text-transform: uppercase; }
+        .quote { font-style: italic; color: #ccc; margin-top: 10px; }
+        .container { max-width: 1100px; margin: auto; padding: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        .card { background: var(--card); border-radius: 15px; padding: 20px; border: 1px solid #333; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        h2 { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; border-left: 4px solid var(--crimson); padding-left: 10px; margin-bottom: 20px; color: var(--gold); }
+        .task-row { display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid #2a2a2a; }
+        .time { font-size: 0.8rem; background: var(--crimson); padding: 2px 6px; border-radius: 4px; margin-right: 12px; min-width: 65px; text-align: center; }
+        input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--gold); margin-right: 15px; cursor: pointer; }
+        .progress-bar { height: 8px; background: #333; border-radius: 10px; margin: 10px 0; overflow: hidden; }
+        .fill { height: 100%; background: linear-gradient(90deg, var(--crimson), var(--gold)); width: 0%; transition: 0.5s; }
+        .holiday-badge { font-size: 0.7rem; background: #444; padding: 2px 5px; border-radius: 3px; margin-left: auto; color: var(--gold); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>THE ELITE BLUEPRINT</h1>
+    <div class="quote">"Discipline is the bridge between goals and accomplishment."</div>
+</header>
+
+<div class="container">
+    <div class="grid">
+        <div class="card">
+            <h2>📅 DAILY MASTERY</h2>
+            <div class="task-row"><input type="checkbox" class="track"><span class="time">05:15 AM</span> Wake + 2 Glasses Water [cite: 1]</div>
+            <div class="task-row"><input type="checkbox" class="track"><span class="time">05:25 AM</span> Treadmill & Core Workout [cite: 2]</div>
+            <div class="task-row"><input type="checkbox" class="track"><span class="time">06:30 AM</span> Math Tuition [cite: 3]</div>
+            <div class="task-row"><input type="checkbox" class="track"><span class="time">07:45 AM</span> Heavy Breakfast Fuel [cite: 4, 15]</div>
+            <div class="task-row"><input type="checkbox" class="track"><span class="time">04:15 PM</span> Deep Study: Science/SST [cite: 6]</div>
+            <div class="task-row"><input type="checkbox" class="track"><span class="time">06:00 PM</span> Sanskrit Tuition [cite: 7]</div>
+            <div class="task-row"><input type="checkbox" class="track"><span class="time">08:00 PM</span> Badminton + Footwork [cite: 8]</div>
+            <div class="task-row"><input type="checkbox" class="track"><span class="time">10:00 PM</span> Recovery Mode (Sleep) [cite: 9]</div>
+        </div>
+
+        <div class="card">
+            <h2>📚 SYLLABUS TRACKER</h2>
+            <p>Sanskrit (Shemushi) </p>
+            <div class="progress-bar"><div class="fill" id="sansk-fill"></div></div>
+            <div class="task-row"><input type="checkbox" class="track syll" data-target="sansk-fill"> Ch 1: शुचिपर्यावरणम्</div>
+            <div class="task-row"><input type="checkbox" class="track syll" data-target="sansk-fill"> Ch 2: बुद्धिर्बलवती सदा</div>
+            
+            <p style="margin-top:20px;">Math & Science [cite: 19, 20]</p>
+            <div class="progress-bar"><div class="fill" id="math-fill"></div></div>
+            <div class="task-row"><input type="checkbox" class="track syll" data-target="math-fill"> 5 RD Sharma Problems Daily</div>
+            <div class="task-row"><input type="checkbox" class="track syll" data-target="math-fill"> Science Active Recall Diagrams</div>
+        </div>
+
+        <div class="card">
+            <h2>🗓️ 2026-27 STRATEGIC BREAKS</h2>
+            <div class="task-row"><span>Aug 15: Independence Day</span> <span class="holiday-badge">MOCK TEST DAY</span></div>
+            <div class="task-row"><span>Oct 02: Gandhi Jayanti</span> <span class="holiday-badge">SST REVISION</span></div>
+            <div class="task-row"><span>Nov 08: Diwali</span> <span class="holiday-badge">RECOVERY</span></div>
+            <div class="task-row"><span>Jan 26: Republic Day</span> <span class="holiday-badge">SAMPLE PAPERS</span></div>
+            <div class="task-row" style="border:none; color:var(--gold);"><span>MARCH 2027: BOARD EXAMS</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const checkboxes = document.querySelectorAll('.track');
+    checkboxes.forEach((cb, i) => {
+        const id = 'elite-save-' + i;
+        if(localStorage.getItem(id) === 'true') cb.checked = true;
+        cb.addEventListener('change', () => {
+            localStorage.setItem(id, cb.checked);
+            updateProgress();
+        });
+    });
+
+    function updateProgress() {
+        ['sansk-fill', 'math-fill'].forEach(barId => {
+            const items = document.querySelectorAll(`[data-target="${barId}"]`);
+            const done = Array.from(items).filter(c => c.checked).length;
+            document.getElementById(barId).style.width = (done/items.length * 100) + '%';
+        });
+    }
+    window.onload = updateProgress;
+</script>
+</body>
+</html>
